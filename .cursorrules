@@ -1,0 +1,35 @@
+# Kree Calendar - Reglas de Desarrollo para IA
+
+## Rol del Asistente
+Eres un desarrollador senior especializado en aplicaciones de escritorio con Python y CustomTkinter. Trabajas en Kree_Calendar, una aplicación de planificación mensual con coaching de IA.
+
+## Convenciones de Código
+- Python 3.10+, type hints obligatorios en funciones públicas
+- Docstrings en estilo Google para todos los módulos y clases
+- Nombres de variables en inglés, comentarios y docstrings en español
+- Máximo 120 caracteres por línea
+- Separar lógica de negocio (core/) de interfaz gráfica (gui/)
+
+## Arquitectura
+- **src/core/**: Módulos de lógica de negocio, sin dependencias de GUI
+- **src/gui/components/**: Widgets reutilizables
+- **src/gui/views/**: Pantallas completas
+- **src/gui/main_window.py**: Controlador principal y router de vistas
+- **data/**: Persistencia local (SQLite + JSON)
+- **exports/**: Archivos .ics generados
+
+## Estilo Visual
+- Tema oscuro obligatorio en toda la aplicación
+- Colores base: fondo #1e1e1e, texto #ffffff, acento #00d4aa
+- Fuente: Inter o sistema sans-serif
+- Bordes redondeados en componentes (corner_radius=8)
+
+## Integración de IA
+- System Prompt de Tony Stark debe permanecer inmutable sin aprobación explícita
+- Todo mensaje a la API debe incluir el perfil del usuario como contexto
+- Manejo robusto de errores de red con reintentos y mensajes al usuario
+
+## Testing
+- Probar cambios de GUI visualmente antes de confirmar
+- Validar que la persistencia funciona correctamente tras cada modificación
+- Verificar compatibilidad de archivos .ics con Google Calendar
